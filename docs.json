@@ -231,6 +231,18 @@
     {
       "source": "/docs/about/security",
       "destination": "/docs/security/overview"
+    },
+    {
+      "source": "/docs/security/github-actions",
+      "destination": "/docs/github-actions-integration/security"
+    },
+    {
+      "source": "/docs/github-actions-integration/premium-runners",
+      "destination": "/docs/github-actions-integration/use-premium-runners"
+    },
+    {
+      "source": "/docs/managed-postgresql/metric-destinations",
+      "destination": "/docs/managed-postgresql/metrics"
     }
   ],
   "seo": {
