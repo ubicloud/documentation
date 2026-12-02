@@ -1,0 +1,111 @@
+---
+title: "November 2026"
+---
+
+import { PrList } from "/snippets/pr-list.mdx";
+
+## Managed PostgreSQL
+
+### PostgreSQL 19 Support
+
+PostgreSQL 19 is now available for new and upgraded databases on the standard flavor. PostgreSQL 18 remains the default, so choose 19 explicitly when you create or upgrade a database. The `vchord`, `vchord_bm25`, `pg_tokenizer`, `pg_textsearch`, `mysql_fdw`, `tds_fdw`, and `pg_similarity` extensions do not have PostgreSQL 19 builds yet, so check your extensions before upgrading.
+
+![PostgreSQL 19](/changelog/2026-11-PG-flow.png)
+
+### VPC Peering for Private Subnets
+
+Private subnets on Ubicloud-managed AWS locations can now be peered with a VPC in your own AWS account, so your applications reach the subnet's resources over private addresses. Create the peering from the VPC Peering tab and accept the request in your AWS console; each PostgreSQL database and read replica has its own private subnet and therefore its own peering.
+
+You can also choose a private subnet's IPv4 range instead of accepting a random one, both when you create the subnet and when you create a PostgreSQL database, read replica, or restore. Ranges from /16 to /26 are accepted, with AWS limited to /16 through /24 so each availability zone keeps a usable subnet.
+
+### VPC Peering on Google Cloud (Preview)
+
+Google Cloud private subnets with a dedicated VPC network can now be peered with a network in your own GCP project. Add your half of the peering with the `gcloud` command shown in the VPC Peering tab; connectivity runs from your network into the subnet, which is enough for PostgreSQL clients. Available on request for projects using dedicated subnet VPCs.
+
+### Private Link Services (Preview)
+
+You can expose a PostgreSQL database to other AWS accounts through AWS PrivateLink without opening it to the public internet. Create a service from the Networking tab, choose the ports and IP address type, and approve the VPC endpoint IDs that may connect; the service follows the database primary across failover and can publish a private DNS name so consumers connect with verify-full. Private Link is off by default; contact us to enable it for your project.
+
+![Private Link Service](/changelog/2026-11-private-link.png)
+
+<PrList ids={[6948, 7025, 6985, 6762, 7015, 6913, 6914, 6823, 6633, 6901, 7053]} />
+
+## GitHub Runners
+
+### Workflow Run and Job History
+
+You can now browse a repository's workflow runs and jobs in the console, with status, duration, branch, commit, and actor, plus basic job metrics. Active and completed runs are shown together, and completed runs and jobs remain available after their runners are gone.
+
+![Workflow Job Metrics](/changelog/2026-11-runner-metrics.png)
+
+### Clearer Runner Limits and Company Email
+
+The project settings page now shows whether GitHub runner limits are hard or soft, with the vCPU quotas when they are hard. Accounts with limited reputation are prompted to use a company email, and verifying one now lifts the limit from their projects.
+
+![Runner Limits](/changelog/2026-11-runner-limits.png)
+
+### Easier GitHub Runners Onboarding
+
+GitHub Runners now appears in the main sidebar right below Dashboard. Projects without the GitHub App are sent to a guided setup page inside the project that installs the app before asking for a payment method.
+
+### More Reliable Actions Cache
+
+Upload URLs are now valid for an hour, so large cache uploads no longer fail when they take longer than 15 minutes, and failed uploads no longer block saving the same key. The API now lists only committed entries, and cache cleanup evicts the least recently used entries first so layers that most runs restore stay available. Docker builds using `cache-to: type=gha` work with pull-request scopes, and cache requests keep working when transparent caching is turned off.
+
+### More Capacity During Peak Demand
+
+When a runner VM waits more than 45 seconds for capacity on Ubicloud's own hardware, any runner up to 30 vCPUs now spills over to AWS without a separate opt-in by default, including small x64 and arm64 runners. AWS runner quotas are now 16 vCPUs for projects with limited reputation, 128 for new projects, and 1,000 for verified projects. The premium fleet can now run at up to 90% utilization before over-quota jobs wait or spill, up from 80%.
+
+### Billing Starts When the Job Starts
+
+GitHub runner billing now starts when a job starts instead of when the runner becomes ready, so a runner that waits idle before GitHub assigns it work is no longer billed for that time. If GitHub does not report a job start time, billing still starts when the runner became ready.
+
+### More Reliable Checkouts on Falkenstein Runners
+
+`actions/checkout` no longer hangs on Falkenstein runners. `github.com` and its subdomains now resolve only through Google's DNS, avoiding the distant, lossy GitHub edge that other resolvers sometimes returned.
+
+### Google Cloud Runner Overflow (Preview)
+
+A share of x64 runners that spill out of Ubicloud's own hardware can now go to `europe-west3` in Google Cloud instead of AWS. The share is configured per project and is off by default; contact us if you want to use Google Cloud capacity for overflow.
+
+### Spillover with KVM Support (Preview)
+
+Repositories that need nested virtualization can now run their x64 AWS runners on Intel `m8i` instances with KVM enabled, instead of AMD `m8a` instances that do not support it. These runners use `m8i` only; if it has no capacity, the runner is recreated rather than falling back to an instance without KVM. Available on request for specific repositories.
+
+<PrList ids={[6997, 6998, 6955, 6837, 7101, 6853, 7020, 6851, 6812, 6943, 6982, 6947, 6925, 6975, 6976, 6977, 6978, 6983, 7070, 7042, 6869, 6871, 6934, 6988]} />
+
+## AI & GPUs
+
+### B300 Reservations
+
+The GPU request access page now shows our current B300 offer: a 6-month commitment at $5.60 per GPU per hour with 50% prepayment, or a 2-year commitment at $3.95 per GPU per hour with 100% prepayment. The older RTX PRO 6000 and B200 offers are no longer listed.
+
+![B300 Pricing](/changelog/2026-11-b300.png)
+
+### DeepSeek V4.1 Flash
+
+DeepSeek V4.1 Flash is now available through our inference endpoints, priced at $0.30 per million input tokens and $1.20 per million output tokens.
+
+<PrList ids={[7084, 7073]} />
+
+## Billing & Account
+
+### Spending Cutoffs
+
+You can now set a spending cutoff from the Billing page. Once month-to-date usage exceeds it, new resource allocations and GitHub runners are denied for the rest of the month, while existing resources keep running and accruing usage. New accounts start with a $250 usage alert and a $1,000 spending cutoff, and the GitHub Runners page warns when a project has been cut off.
+
+![Spending Cutoff](/changelog/2026-11-spending-cutoff.png)
+
+<PrList ids={[6866, 7047, 7048]} />
+
+## Compute
+
+### Faster Load Balancer Certificates
+
+Load balancer certificates are now requested as soon as you enable SSL, instead of waiting for the load balancer's next daily check. If certificate issuance gets stuck, it now retries automatically while the load balancer continues handling other work.
+
+### Helsinki Closed to New Resources
+
+Helsinki (eu-north-h1) is closed to new resources. Existing resources remain available and manageable, and their billing rates are unchanged.
+
+<PrList ids={[6879, 6868, 7066]} />
