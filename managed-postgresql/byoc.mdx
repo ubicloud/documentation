@@ -6,7 +6,7 @@ It is possible to run Ubicloud PostgreSQL on your own AWS infrastructure. This
 has following benefits:
 - You can use your AWS credits and reserved instance pricing.
 - You have full control over the underlying infrastructure.
-- It provides [9x better price-performance](price-performance) compared to
+- It provides [9x better price-performance](/managed-postgresql/price-performance) compared to
 RDS and Aurora.
 
 ## Set up
@@ -133,7 +133,7 @@ dedicated AWS account for Ubicloud. Please follow the steps below:
     3. Go to next page, give the policy a name (e.g., "ubicloud-byoc-policy")
     and create the policy.
 
-    [VPC peering](vpc-peering) uses `ec2:CreateVpcPeeringConnection`,
+    [VPC peering](/managed-postgresql/vpc-peering) uses `ec2:CreateVpcPeeringConnection`,
     `ec2:DeleteRoute`, `ec2:DeleteVpcPeeringConnection`,
     `ec2:DescribeVpcPeeringConnections`,
     `ec2:ModifyVpcPeeringConnectionOptions`, `ec2:RejectVpcPeeringConnection`
