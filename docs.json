@@ -187,6 +187,7 @@
           {
             "group": "Changelog",
             "pages": [
+              "changelog/2026-11",
               "changelog/2026-10",
               "changelog/2026-09",
               "changelog/2026-08",
@@ -243,6 +244,82 @@
     {
       "source": "/docs/managed-postgresql/metric-destinations",
       "destination": "/docs/managed-postgresql/metrics"
+    },
+    {
+      "source": "/docs/security/soc2",
+      "destination": "/docs/security/overview"
+    },
+    {
+      "source": "/docs/pricing/github-actions",
+      "destination": "/docs/about/pricing"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/set-maintenance-window-for-the-postgres-database",
+      "destination": "/docs/api-reference/postgres-database/set-maintenance-window-for-the-postgresql-database"
+    },
+    {
+      "source": "/docs/api-reference/inference-api-key/return-the-list-of-inference-api-keys-in-the-project",
+      "destination": "/docs/api-reference/inference-api-key/list-all-inference-api-keys"
+    },
+    {
+      "source": "/docs/api-reference/kubernetes-cluster/delete-a-specific-kubernetescluster",
+      "destination": "/docs/api-reference/kubernetes-cluster/delete-a-kubernetes-cluster"
+    },
+    {
+      "source": "/docs/api-reference/load-balancer/list-load-balancers-in-a-specific-project",
+      "destination": "/docs/api-reference/load-balancer/list-all-load-balancers"
+    },
+    {
+      "source": "/docs/api-reference/firewall/return-the-list-of-firewalls-in-the-project-and-location",
+      "destination": "/docs/api-reference/firewall/list-firewalls-in-a-location"
+    },
+    {
+      "source": "/docs/api-reference/kubernetes-cluster/create-a-new-kubernetescluster-in-a-specific-location-of-a-project",
+      "destination": "/docs/api-reference/kubernetes-cluster/create-a-new-kubernetes-cluster"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/get-metrics-for-a-specific-postgres-database-in-a-location",
+      "destination": "/docs/api-reference/postgres-database/get-postgresql-database-metrics"
+    },
+    {
+      "source": "/docs/api-reference/virtual-machine/restart-a-specific-vm",
+      "destination": "/docs/api-reference/virtual-machine/restart-a-vm"
+    },
+    {
+      "source": "/docs/api-reference/firewall/get-details-of-a-specific-firewall",
+      "destination": "/docs/api-reference/firewall/get-firewall-details"
+    },
+    {
+      "source": "/docs/api-reference/postgres-firewall-rule/list-location-postgres-firewall-rules",
+      "destination": "/docs/api-reference/postgres-firewall-rule/list-postgresql-firewall-rules"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/restart-a-specific-postgres-database",
+      "destination": "/docs/api-reference/postgres-database/restart-a-postgresql-database"
+    },
+    {
+      "source": "/docs/api-reference/firewall-rule/get-details-of-a-firewall-rule",
+      "destination": "/docs/api-reference/firewall-rule/get-firewall-rule-details"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/list-backups-for-a-specific-postgres-database",
+      "destination": "/docs/api-reference/postgres-database/list-backups-for-a-specific-postgresql-database"
+    },
+    {
+      "source": "/docs/api-reference/virtual-machine/list-all-vms-created-under-the-given-project-id-and-visible-to-logged-in-user",
+      "destination": "/docs/api-reference/virtual-machine/list-all-vms"
+    },
+    {
+      "source": "/docs/api-reference/github/return-information-for-a-single-github-repository-for-an-installation-in-the-project",
+      "destination": "/docs/api-reference/github/get-github-repository-details"
+    },
+    {
+      "source": "/docs/api-reference/virtual-machine/get-details-of-a-specific-vm-in-a-location",
+      "destination": "/docs/api-reference/virtual-machine/get-vm-details"
+    },
+    {
+      "source": "/docs/api-reference/kubernetes-cluster/list-kubernetesclusters-in-a-specific-location-of-a-project",
+      "destination": "/docs/api-reference/kubernetes-cluster/list-kubernetes-clusters-in-a-location"
     }
   ],
   "seo": {
