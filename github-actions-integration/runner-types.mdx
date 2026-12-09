@@ -50,16 +50,6 @@ runs-on: ubicloud-standard-{vcpu}-arm-{os}
 
 You can find all the available labels [here](https://github.com/ubicloud/ubicloud/blob/main/config/github_runner_labels.yml).
 
-## Concurrency Limits
-
-Ubicloud limits runner concurrency by vCPU quota. Each project can run up to 300 vCPUs of x64 runners at the same time by default; arm64 runners have a separate default limit of 100 vCPUs.
-
-You can see your project's current runner concurrency limit in the **Quotas** section of your project settings in the [Ubicloud Console](https://console.ubicloud.com/login). These are soft limits: when we have spare capacity, your jobs can run past them.
-
-Accounts that signed up with a personal email address may get a lower concurrency limit until their first invoice is paid.
-
-If you need more than 300 concurrency vCPUs for your runners, email us at [support@ubicloud.com](mailto:support@ubicloud.com).
-
 ## x64 Runners
 
 Ubicloud x64 **standard runners** are powered by AMD EPYC 9454P processors, with every two x64 vCPUs corresponding to one physical core. All Ubicloud runners are equipped with modern hardware, including new generation processors, NVMe SSDs, and high-speed networking. This enables us to deliver better price-performance across our services.
