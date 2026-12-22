@@ -320,6 +320,34 @@
     {
       "source": "/docs/api-reference/kubernetes-cluster/list-kubernetesclusters-in-a-specific-location-of-a-project",
       "destination": "/docs/api-reference/kubernetes-cluster/list-kubernetes-clusters-in-a-location"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/upgrade-a-postgresql-database-to-the-next-major-version",
+      "destination": "/docs/api-reference/postgres-database/start-or-retry-a-postgresql-major-version-upgrade"
+    },
+    {
+      "source": "/docs/api-reference/load-balancer/detach-a-vm-from-a-load-balancer-in-a-specific-location-of-a-project",
+      "destination": "/docs/api-reference/load-balancer/detach-a-vm-from-a-load-balancer"
+    },
+    {
+      "source": "/docs/api-reference/load-balancer/update-a-load-balancer-in-a-specific-location-of-a-project",
+      "destination": "/docs/api-reference/load-balancer/update-a-load-balancer"
+    },
+    {
+      "source": "/docs/api-reference/load-balancer/create-a-new-load-balancer-in-a-specific-location-of-a-project",
+      "destination": "/docs/api-reference/load-balancer/create-a-new-load-balancer"
+    },
+    {
+      "source": "/docs/api-reference/postgres-database/get-configuration-for-a-specific-postgres-database",
+      "destination": "/docs/api-reference/postgres-database/get-postgresql-database-configuration"
+    },
+    {
+      "source": "/docs/api-reference/postgres-metric-destination/create-a-new-postgres-metric-destination",
+      "destination": "/docs/api-reference/postgres-metric-destination/create-a-new-postgresql-metric-destination"
+    },
+    {
+      "source": "/docs/pricing",
+      "destination": "/docs/about/pricing"
     }
   ],
   "seo": {

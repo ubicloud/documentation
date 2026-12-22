@@ -61,16 +61,17 @@ When you enable premium runners, we automatically route your jobs to premium mac
 
 ### Cache Storage
 
-[Ubicloud Cache](/github-actions-integration/ubicloud-cache) includes 30 GB of free cache storage per repository, rising to 100 GB per repository when premium runners are enabled. If you need more, additional storage is available in 25 GB increments.
+[Ubicloud Cache](/github-actions-integration/ubicloud-cache) includes 30 GB of free cache storage per repository, rising to 100 GB per repository when premium runners are enabled. If you need more, additional storage can be purchased per repository in 25 GB increments.
 
-| Resource                 | Pricing                                         |
-|:------------------------:|:-----------------------------------------------:|
-| Additional Cache Storage | \$0.04/GB/month <br/> (\$1.00 per 25 GB/month)  |
+| Resource                 | Pricing                                                          |
+|:------------------------:|:----------------------------------------------------------------:|
+| Additional Cache Storage | \$0.04/GB/month/repo <br/> (\$1.00 per 25 GB/month per repository) |
 
+- Additional storage is purchased per repository, so you can add capacity only to the repositories that need it.
 - The free allowance applies per repository, not per runner. Premium runners and the standard runners that jobs fall back to share the same allowance.
 - Without additional storage, the oldest caches are automatically deleted to make space for new ones, and caches that haven't been accessed in the past seven days are removed.
 
-Reach out to us via [support@ubicloud.com](mailto:support@ubicloud.com) for requesting extra cache capacity.
+Reach out to us via [support@ubicloud.com](mailto:support@ubicloud.com) to request extra cache capacity for specific repositories.
 
 ## Compute
 
